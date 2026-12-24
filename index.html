@@ -4,22 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ursulas Computer Schule 8.0+ — Lern-App für ältere Menschen: Windows 11 und Internet-Grundlagen mit Videos und interaktiven Übungen.">
-  <meta name="theme-color" content="#1f6f54">
+  <meta name="theme-color" content="#0067c0">
   <title>Ursulas Computer Schule 8.0+</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f6f54'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>U</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230067c0'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Segoe UI,Arial' font-weight='bold'>U</text></svg>">
 </head>
 <body>
   <a class="skip-link" href="#app">Zum Inhalt springen</a>
 
-  <main id="app" class="app" tabindex="-1">
-    <noscript>
-      <p style="font-size:1.2rem; padding:2rem;">
-        Diese Lern-App benötigt JavaScript. Bitte aktiviere JavaScript in deinem Browser
-        oder bitte eine Vertrauensperson um Hilfe.
-      </p>
-    </noscript>
-  </main>
+  <div class="shell">
+    <!-- Kopfzeile (Win11-Acryl) -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" type="button"
+              aria-label="Menü öffnen" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">U</div>
+        <div class="brand-text">
+          <div class="brand-name">Ursulas Computer Schule</div>
+          <div class="brand-sub">Version 8.0+ · Windows 11 &amp; Internet</div>
+        </div>
+      </div>
+      <div class="top-progress" id="top-progress" aria-live="polite"></div>
+    </header>
+
+    <div class="body-row">
+      <!-- Linke Navigation (Win11-Settings-Stil) -->
+      <nav class="sidebar" id="sidebar" aria-label="Hauptnavigation"></nav>
+      <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+      <!-- Hauptinhalt -->
+      <main id="app" class="app" tabindex="-1">
+        <noscript>
+          <p style="font-size:1.2rem; padding:2rem;">
+            Diese Lern-App benötigt JavaScript. Bitte aktiviere JavaScript in deinem Browser
+            oder bitte eine Vertrauensperson um Hilfe.
+          </p>
+        </noscript>
+      </main>
+    </div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>

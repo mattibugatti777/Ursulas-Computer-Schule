@@ -21,7 +21,25 @@
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
             "clipLabel": "Kapitel 1 von 6 · Desktop, Symbole & Fenster (0:00–6:00)",
-            "durationSec": 1912
+            "durationSec": 1912,
+            "chapters": [
+              {
+                "t": 0,
+                "label": "Das ist der Desktop"
+              },
+              {
+                "t": 131,
+                "label": "Ordner und Dateien ansehen"
+              },
+              {
+                "t": 238,
+                "label": "Rechtsklick und Doppelklick"
+              },
+              {
+                "t": 281,
+                "label": "Wichtig für deine Daten"
+              }
+            ]
           },
           "merksatz": "Der Desktop ist die große Fläche auf deinem Bildschirm. Mit Doppelklick öffnest du etwas, mit einem Klick wählst du es nur aus.",
           "bridge": "An deinem echten PC: Schau dir die Symbole links auf dem Bildschirm an. Probier einen Doppelklick auf einen Ordner — es kann nichts kaputtgehen.",
@@ -62,7 +80,25 @@
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
             "clipLabel": "Kapitel 3 von 6 · Taskleiste & Programme (12:07–16:17)",
-            "durationSec": 1912
+            "durationSec": 1912,
+            "chapters": [
+              {
+                "t": 727,
+                "label": "Die Taskleiste"
+              },
+              {
+                "t": 790,
+                "label": "Suchleiste für Programme"
+              },
+              {
+                "t": 875,
+                "label": "Programm starten"
+              },
+              {
+                "t": 914,
+                "label": "An die Taskleiste heften"
+              }
+            ]
           },
           "merksatz": "Das Startmenü ist die Mitte unten. Dort findest du alle Programme — auch wenn du das Symbol nicht gleich siehst.",
           "bridge": "An deinem echten PC: Klicke einmal auf das Windows-Symbol in der Mitte der unteren Leiste. Schließe das Menü mit einem Klick auf die leere Fläche.",
@@ -88,7 +124,21 @@
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
             "clipLabel": "Kapitel 3b · Suchen im Startmenü (13:10–16:17)",
-            "durationSec": 1912
+            "durationSec": 1912,
+            "chapters": [
+              {
+                "t": 790,
+                "label": "Die Suchleiste nutzen"
+              },
+              {
+                "t": 833,
+                "label": "Programm suchen"
+              },
+              {
+                "t": 875,
+                "label": "Mit einem Klick öffnen"
+              }
+            ]
           },
           "merksatz": "Öffne das Startmenü und tippe einfach los — Windows sucht für dich. Ein Klick auf das Ergebnis genügt.",
           "bridge": "An deinem echten PC: Öffne das Startmenü und tippe „Rechner“. Klicke dann auf das Ergebnis.",
@@ -257,7 +307,17 @@
             "sourceUrl": "https://www.youtube.com/watch?v=D00joaYVTOc",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
             "clipLabel": "Ausschnitt · Schreiben einer E-Mail (2:25–5:00)",
-            "durationSec": 414
+            "durationSec": 414,
+            "chapters": [
+              {
+                "t": 157,
+                "label": "Eine E-Mail schreiben"
+              },
+              {
+                "t": 261,
+                "label": "Der Posteingang"
+              }
+            ]
           },
           "merksatz": "Eine E-Mail ist wie ein Brief: Erst Empfänger (An), dann Betreff, dann der Text — und zum Schluss „Senden“.",
           "bridge": "An deinem echten PC: Schreibe eine kurze Test-E-Mail an dich selbst. Sieht sie gleich aus wie im Video?",

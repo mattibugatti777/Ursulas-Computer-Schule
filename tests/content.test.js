@@ -145,6 +145,28 @@ test("Phishing-Übungen: mind. 2 Mails, genau 2 gefährlich, Begründung vorhand
   }
 });
 
+test("Video-Kapitel (falls vorhanden): gültig, im Clip-Fenster, mit Labels", () => {
+  let withChapters = 0;
+  for (const { lesson } of allLessons()) {
+    const chapters = lesson.video.chapters;
+    if (!chapters) continue;
+    withChapters += 1;
+    assert.ok(Array.isArray(chapters) && chapters.length >= 2, `${lesson.id}: Kapitel-Array zu klein`);
+    let last = -1;
+    for (const c of chapters) {
+      assert.ok(Number.isInteger(c.t), `${lesson.id}: Kapitelzeitpunkt ungültig`);
+      assert.ok(c.label && c.label.length >= 3, `${lesson.id}: Kapitel-Label fehlt`);
+      assert.ok(c.t > last, `${lesson.id}: Kapitel nicht aufsteigend`);
+      assert.ok(
+        c.t >= lesson.video.start && c.t <= lesson.video.end,
+        `${lesson.id}: Kapitel ${c.t}s außerhalb des Clips ${lesson.video.start}–${lesson.video.end}`
+      );
+      last = c.t;
+    }
+  }
+  assert.ok(withChapters >= 3, `nur ${withChapters} Lektionen mit Kapiteln (erwartet ≥3)`);
+});
+
 test("Lektions-IDs eindeutig, Modul-IDs eindeutig", () => {
   const lessonIds = allLessons().map(({ lesson }) => lesson.id);
   assert.equal(new Set(lessonIds).size, lessonIds.length, "doppelte Lektions-ID");
