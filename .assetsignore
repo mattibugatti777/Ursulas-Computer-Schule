@@ -1,0 +1,14 @@
+# Wird beim Cloudflare-Deploy NICHT als Website-Inhalt hochgeladen
+.git
+.github
+.wrangler
+node_modules
+tests
+docs
+test-results
+package.json
+package-lock.json
+playwright.config.js
+wrangler.jsonc
+assetsignore
+*.log

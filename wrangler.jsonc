@@ -1,0 +1,10 @@
+{
+  // Cloudflare-Workers-Konfiguration: statische Assets, kein Worker-Script.
+  // "name" MUSS mit dem Projektnamen im Cloudflare-Dashboard übereinstimmen.
+  "name": "ursulas-computer-schule",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  }
+}
