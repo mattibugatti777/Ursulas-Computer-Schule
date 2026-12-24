@@ -1,5 +1,11 @@
 // E2E-Test: jede Lektion komplett durchklicken — Video, Übung, Abschluss.
 import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+// Zahlen kommen aus den Lerninhalten, damit neue Module die Tests nicht brechen.
+const content = JSON.parse(readFileSync(new URL("../../content/modules.json", import.meta.url), "utf8"));
+const MODULE_COUNT = content.modules.length;
+const LESSON_TOTAL = content.modules.reduce((n, m) => n + m.lessons.length, 0);
 
 test.beforeEach(async ({ page }) => {
   // Fortschritt pro Test zurücksetzen
@@ -7,10 +13,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("Startbildschirm: Begrüßung, 3 Module, Fortschritt", async ({ page }) => {
+test("Startbildschirm: Begrüßung, alle Module, Fortschritt", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Guten Tag/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Deine Module" })).toBeVisible();
-  await expect(page.locator(".module-card")).toHaveCount(3);
+  await expect(page.locator(".module-card")).toHaveCount(MODULE_COUNT);
   await expect(page.locator(".help-fab")).toBeVisible();
 });
 
@@ -170,10 +176,79 @@ test("Fortschritt: nach Abschluss auf Startseite sichtbar (persistiert)", async 
   await expect(page.getByRole("heading", { name: /Geschafft/ })).toBeVisible();
 
   await page.goto("#/home");
-  await expect(page.locator(".progress-label").first()).toContainText("1 von 7");
-  await expect(page.locator(".top-progress .tp-text")).toContainText("1/7");
+  await expect(page.locator(".progress-label").first()).toContainText(`1 von ${LESSON_TOTAL}`);
+  await expect(page.locator(".top-progress .tp-text")).toContainText(`1/${LESSON_TOTAL}`);
   // Modul A zeigt 1 von 3
   await expect(page.locator(".module-card").first()).toContainText("1 von 3 Lektionen");
+});
+
+test("Modul D, E, F: Lektionen sichtbar und Module durchlaufbar", async ({ page }) => {
+  for (const [modId, count] of [["D", 1], ["E", 2], ["F", 1]]) {
+    await page.goto(`#/module/${modId}`);
+    await expect(page.locator(".lesson-row")).toHaveCount(count);
+  }
+});
+
+test("Lektion D1 (Quiz Passwörter): zwei Fragen richtig", async ({ page }) => {
+  await page.goto("#/lesson/D1");
+  await expect(page.locator(".merksatz")).toContainText("Geburtstag");
+  await page.locator(".vp-play").click();
+  await expect(page.locator(".video-frame iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/e9EcVyHxtBU/);
+  await page.locator(".quiz-opt").nth(1).click(); // MeinGartenHat3Apfelbaeume!
+  await expect(page.locator(".feedback.ok")).toBeVisible();
+  await page.getByRole("button", { name: /Nächste Frage/ }).click();
+  await page.locator(".quiz-opt").nth(1).click(); // eigenes Passwort pro Konto
+  await expect(page.locator(".feedback.ok")).toBeVisible();
+  await page.getByRole("button", { name: /Weiter/ }).click();
+  await page.getByRole("button", { name: /Lektion abschließen/ }).click();
+  await expect(page.getByRole("heading", { name: /Geschafft/ })).toBeVisible();
+  await expect(page.locator(".certificate")).toContainText("Starke Passwörter");
+});
+
+test("Lektion E1 (Zuordnung Weiterleiten/CC/BCC): alle Paare", async ({ page }) => {
+  await page.goto("#/lesson/E1");
+  await expect(page.locator(".video-placeholder")).toBeVisible();
+  const pairs = [
+    ["Weiterleiten", "Die Mail mit Anhang an neue Personen schicken"],
+    ["CC", "Eine Kopie – alle Empfänger sehen die Adressen"],
+    ["BCC", "Blindkopie – die Adressen bleiben für andere unsichtbar"],
+    ["Anhang", "Eine Datei, die mit der Mail mitgeschickt wird"],
+  ];
+  for (const [left, right] of pairs) {
+    await page.locator(".match-item", { hasText: left }).first().click();
+    await page.locator(".match-item", { hasText: right }).first().click();
+  }
+  await expect(page.getByText(/Richtig! Du weißt jetzt, wann du CC/)).toBeVisible();
+  await page.getByRole("button", { name: /Lektion abschließen/ }).click();
+  await expect(page.getByRole("heading", { name: /Geschafft/ })).toBeVisible();
+});
+
+test("Lektion E2 (Reihenfolge Foto senden): Schritte in richtiger Reihenfolge", async ({ page }) => {
+  await page.goto("#/lesson/E2");
+  await expect(page.locator(".order-item")).toHaveCount(5);
+  await sortOrderList(page, [
+    "WhatsApp öffnen und die Person im Chat antippen",
+    "Das Plus-Zeichen neben dem Textfeld antippen",
+    "„Fotos“ auswählen",
+    "Das gewünschte Foto antippen",
+    "Auf den Senden-Pfeil tippen",
+  ]);
+  await page.getByRole("button", { name: /prüfen/ }).click();
+  await expect(page.locator(".feedback.ok")).toBeVisible();
+  await page.getByRole("button", { name: /Lektion abschließen/ }).click();
+  await expect(page.getByRole("heading", { name: /Geschafft/ })).toBeVisible();
+});
+
+test("Lektion F1 (Quiz Online-Banking): Anruf-Betrug erkennen", async ({ page }) => {
+  await page.goto("#/lesson/F1");
+  await page.locator(".quiz-opt").nth(1).click(); // Auflegen & Rückruf über Kartennummer
+  await expect(page.locator(".feedback.ok")).toBeVisible();
+  await page.getByRole("button", { name: /Nächste Frage/ }).click();
+  await page.locator(".quiz-opt").nth(1).click(); // Abbrechen und nachfragen
+  await expect(page.locator(".feedback.ok")).toBeVisible();
+  await page.getByRole("button", { name: /Weiter/ }).click();
+  await page.getByRole("button", { name: /Lektion abschließen/ }).click();
+  await expect(page.getByRole("heading", { name: /Geschafft/ })).toBeVisible();
 });
 
 test("Hilfe-Panel öffnen und schließen", async ({ page }) => {

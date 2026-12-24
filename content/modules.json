@@ -20,7 +20,8 @@
             "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Kapitel 1 von 6 · Desktop, Symbole & Fenster (0:00–6:00)"
+            "clipLabel": "Kapitel 1 von 6 · Desktop, Symbole & Fenster (0:00–6:00)",
+            "durationSec": 1912
           },
           "merksatz": "Der Desktop ist die große Fläche auf deinem Bildschirm. Mit Doppelklick öffnest du etwas, mit einem Klick wählst du es nur aus.",
           "bridge": "An deinem echten PC: Schau dir die Symbole links auf dem Bildschirm an. Probier einen Doppelklick auf einen Ordner — es kann nichts kaputtgehen.",
@@ -28,10 +29,22 @@
             "type": "matching",
             "instruction": "Verbinde jedes Wort mit der richtigen Stelle am Bildschirm.",
             "pairs": [
-              { "left": "Taskleiste", "right": "Die Leiste ganz unten" },
-              { "left": "Desktop", "right": "Die große Fläche mit den Symbolen" },
-              { "left": "Doppelklick", "right": "Zwei schnelle Klicks hintereinander" },
-              { "left": "Fenster", "right": "Ein aufgeklapptes Programm" }
+              {
+                "left": "Taskleiste",
+                "right": "Die Leiste ganz unten"
+              },
+              {
+                "left": "Desktop",
+                "right": "Die große Fläche mit den Symbolen"
+              },
+              {
+                "left": "Doppelklick",
+                "right": "Zwei schnelle Klicks hintereinander"
+              },
+              {
+                "left": "Fenster",
+                "right": "Ein aufgeklapptes Programm"
+              }
             ],
             "successText": "Super! Du kennst jetzt die wichtigsten Begriffe."
           }
@@ -48,7 +61,8 @@
             "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Kapitel 3 von 6 · Taskleiste & Programme (12:07–16:17)"
+            "clipLabel": "Kapitel 3 von 6 · Taskleiste & Programme (12:07–16:17)",
+            "durationSec": 1912
           },
           "merksatz": "Das Startmenü ist die Mitte unten. Dort findest du alle Programme — auch wenn du das Symbol nicht gleich siehst.",
           "bridge": "An deinem echten PC: Klicke einmal auf das Windows-Symbol in der Mitte der unteren Leiste. Schließe das Menü mit einem Klick auf die leere Fläche.",
@@ -73,7 +87,8 @@
             "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
             "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Kapitel 3b · Suchen im Startmenü (13:10–16:17)"
+            "clipLabel": "Kapitel 3b · Suchen im Startmenü (13:10–16:17)",
+            "durationSec": 1912
           },
           "merksatz": "Öffne das Startmenü und tippe einfach los — Windows sucht für dich. Ein Klick auf das Ergebnis genügt.",
           "bridge": "An deinem echten PC: Öffne das Startmenü und tippe „Rechner“. Klicke dann auf das Ergebnis.",
@@ -126,7 +141,8 @@
             "sourceTitle": "Google Tutorial - die Anleitung zum besseren Suchen",
             "sourceUrl": "https://www.youtube.com/watch?v=omWDUq3-S48",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Ganzes Video · 6:01"
+            "clipLabel": "Ganzes Video · 6:01",
+            "durationSec": 361
           },
           "merksatz": "Denk an einen guten Freund, dem du die Frage stellst: je konkreter, desto besser die Antwort.",
           "bridge": "An deinem echten PC: Öffne deinen Browser und suche nach „Wetter Dortmund morgen“.",
@@ -134,13 +150,34 @@
             "type": "ordering",
             "instruction": "Bringe die Schritte in die richtige Reihenfolge:",
             "items": [
-              { "id": "s1", "label": "Browser öffnen" },
-              { "id": "s2", "label": "In die Suchleiste klicken" },
-              { "id": "s3", "label": "Suchbegriff eintippen" },
-              { "id": "s4", "label": "Enter drücken" },
-              { "id": "s5", "label": "Ein Ergebnis auswählen" }
+              {
+                "id": "s1",
+                "label": "Browser öffnen"
+              },
+              {
+                "id": "s2",
+                "label": "In die Suchleiste klicken"
+              },
+              {
+                "id": "s3",
+                "label": "Suchbegriff eintippen"
+              },
+              {
+                "id": "s4",
+                "label": "Enter drücken"
+              },
+              {
+                "id": "s5",
+                "label": "Ein Ergebnis auswählen"
+              }
             ],
-            "correctOrder": ["s1", "s2", "s3", "s4", "s5"],
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5"
+            ],
             "successText": "Perfekt! So läuft jede Suche — Schritt für Schritt."
           }
         },
@@ -156,7 +193,8 @@
             "sourceTitle": "Gefährliche Betrugsmasche Phishing-Mail: Mach dieses Training, damit Du nicht hereinfällst",
             "sourceUrl": "https://www.youtube.com/watch?v=1sqs-SuNYYI",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Ganzes Video · 7:53"
+            "clipLabel": "Ganzes Video · 7:53",
+            "durationSec": 473
           },
           "merksatz": "Dringlichkeit ist der wichtigste Trick der Betrüger: „Sofort! Sonst gesperrt!“ — ehrliche Banken so nicht.",
           "bridge": "An deinem echten PC: Bei der nächsten verdächtigen Mail: nicht klicken, einfach löschen oder jemanden fragen.",
@@ -218,7 +256,8 @@
             "sourceTitle": "Gmail Konto erstellen - Google Mail anlegen und einrichten",
             "sourceUrl": "https://www.youtube.com/watch?v=D00joaYVTOc",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Ausschnitt · Schreiben einer E-Mail (2:25–5:00)"
+            "clipLabel": "Ausschnitt · Schreiben einer E-Mail (2:25–5:00)",
+            "durationSec": 414
           },
           "merksatz": "Eine E-Mail ist wie ein Brief: Erst Empfänger (An), dann Betreff, dann der Text — und zum Schluss „Senden“.",
           "bridge": "An deinem echten PC: Schreibe eine kurze Test-E-Mail an dich selbst. Sieht sie gleich aus wie im Video?",
@@ -226,12 +265,29 @@
             "type": "ordering",
             "instruction": "Was machst du beim Schreiben einer E-Mail in welcher Reihenfolge?",
             "items": [
-              { "id": "e1", "label": "Empfänger-Adresse eintragen" },
-              { "id": "e2", "label": "Betreff schreiben" },
-              { "id": "e3", "label": "Nachricht texten" },
-              { "id": "e4", "label": "Auf „Senden“ klicken" }
+              {
+                "id": "e1",
+                "label": "Empfänger-Adresse eintragen"
+              },
+              {
+                "id": "e2",
+                "label": "Betreff schreiben"
+              },
+              {
+                "id": "e3",
+                "label": "Nachricht texten"
+              },
+              {
+                "id": "e4",
+                "label": "Auf „Senden“ klicken"
+              }
             ],
-            "correctOrder": ["e1", "e2", "e3", "e4"],
+            "correctOrder": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
             "successText": "Genau so geht's — wie bei einem Brief, nur schneller."
           }
         },
@@ -247,7 +303,8 @@
             "sourceTitle": "Gmail Konto erstellen - Google Mail anlegen und einrichten",
             "sourceUrl": "https://www.youtube.com/watch?v=D00joaYVTOc",
             "sourceChannel": "YouTube (geprüft am 2026-12-24)",
-            "clipLabel": "Ausschnitt · Anhang hinzufügen (5:00–6:54)"
+            "clipLabel": "Ausschnitt · Anhang hinzufügen (5:00–6:54)",
+            "durationSec": 414
           },
           "merksatz": "Das Büroklammer-Symbol heißt: „Ich hänge etwas an“. Erst anklicken, Datei wählen, dann erst senden.",
           "bridge": "An deinem echten PC: Schicke einem Angehörigen ein Foto — mit dem Büroklammer-Symbol.",
@@ -279,6 +336,210 @@
               }
             ],
             "successText": "Sehr gut! Deine Fotos kommen jetzt sicher an."
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Sicher & vertrauensvoll",
+      "description": "Starke Passwörter und sichere Gewohnheiten – damit du dich im Netz geschützt fühlst.",
+      "lessons": [
+        {
+          "id": "D1",
+          "title": "Starke Passwörter – sicher und trotzdem merkbar",
+          "goal": "Du kannst ein langes Passwort bilden, das du dir merken kannst, und weißt, warum jedes Konto ein eigenes Passwort braucht.",
+          "durationMin": 8,
+          "video": {
+            "youtubeId": "e9EcVyHxtBU",
+            "start": 92,
+            "end": 400,
+            "durationSec": 453,
+            "sourceTitle": "Praxistipp: Sichere Passworte erstellen für Einsteiger",
+            "sourceUrl": "https://www.youtube.com/watch?v=e9EcVyHxtBU",
+            "sourceChannel": "BeWa | Vision (YouTube)",
+            "clipLabel": "Kapitel „Wann ist ein Passwort sicher?“ bis „Passwort erstellen“ (1:32–6:40)"
+          },
+          "merksatz": "Ein Passwort sollte lang sein, aus einem eigenen Satz entstehen und nur für ein einziges Konto gelten. Geburtstag oder Haustiername gehören nicht hinein.",
+          "bridge": "Probiere es am echten PC: Denk dir einen Satz aus, der nur dir gehört, und nimm die Anfangsbuchstaben. Bewahre das fertige Passwort sicher auf – nie offen am Bildschirm.",
+          "exercise": {
+            "type": "quiz",
+            "instruction": "Beantworte beide Fragen. Du kannst jede Frage beliebig oft wiederholen.",
+            "questions": [
+              {
+                "prompt": "Welches Passwort ist am sichersten?",
+                "options": [
+                  "Hund1234",
+                  "MeinGartenHat3Apfelbaeume!",
+                  "Maria1952"
+                ],
+                "correctIndex": 1,
+                "explanation": "Lang, aus einem eigenen Satz gebildet und mit Zahl und Sonderzeichen – schwer zu erraten und trotzdem merkbar. Kurze Wörter oder Namen mit Jahreszahl knackt man schnell."
+              },
+              {
+                "prompt": "Du meldest dich bei einem neuen Online-Shop an. Welches Passwort nimmst du?",
+                "options": [
+                  "Dasselbe wie bei meiner E-Mail – dann vergesse ich es nicht",
+                  "Ein eigenes, neues Passwort nur für diesen Shop",
+                  "Den Geburtstag meines Enkels"
+                ],
+                "correctIndex": 1,
+                "explanation": "Wird ein Dienst gehackt, probieren Betrüger das Passwort bei vielen anderen Diensten aus. Für jedes Konto ein eigenes Passwort schützt dich."
+              }
+            ],
+            "successText": "Gut gemacht! Du kennst jetzt die wichtigsten Regeln für sichere Passwörter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Kommunikation",
+      "description": "Mit Familie und Freunden per E-Mail und WhatsApp in Kontakt bleiben – Anhänge und Fotos inklusive.",
+      "lessons": [
+        {
+          "id": "E1",
+          "title": "E-Mails mit Anhang weiterleiten",
+          "goal": "Du kannst eine E-Mail mit Anhang an andere weiterleiten und weißt, wann du CC oder BCC nutzt.",
+          "durationMin": 7,
+          "video": {
+            "youtubeId": "M20j0NSC5P0",
+            "start": 25,
+            "end": 240,
+            "durationSec": 269,
+            "sourceTitle": "Emails inkl. Anlagen weiterleiten – Gmail Tutorial",
+            "sourceUrl": "https://www.youtube.com/watch?v=M20j0NSC5P0",
+            "sourceChannel": "Anja’s Themenkiste (YouTube)",
+            "clipLabel": "Weiterleiten mit Anlage, CC und BCC (0:25–4:00)"
+          },
+          "merksatz": "Mit „Weiterleiten“ schickst du eine Mail an neue Empfänger – der Anhang kommt mit. Bei BCC (Blindkopie) sehen die anderen Empfänger die Adresse nicht.",
+          "bridge": "Am Computer findest du „Weiterleiten“ meist neben „Antworten“. Öffne eine Mail mit Büroklammer-Symbol und schau dir an, welcher Anhang dabei ist – bevor du weiterleitest.",
+          "exercise": {
+            "type": "matching",
+            "instruction": "Verbinde jeden Begriff mit seiner Bedeutung.",
+            "pairs": [
+              {
+                "left": "Weiterleiten",
+                "right": "Die Mail mit Anhang an neue Personen schicken"
+              },
+              {
+                "left": "CC",
+                "right": "Eine Kopie – alle Empfänger sehen die Adressen"
+              },
+              {
+                "left": "BCC",
+                "right": "Blindkopie – die Adressen bleiben für andere unsichtbar"
+              },
+              {
+                "left": "Anhang",
+                "right": "Eine Datei, die mit der Mail mitgeschickt wird"
+              }
+            ],
+            "successText": "Richtig! Du weißt jetzt, wann du CC und wann BCC nutzt."
+          }
+        },
+        {
+          "id": "E2",
+          "title": "Ein Foto per WhatsApp verschicken",
+          "goal": "Du kannst ein Foto aus deiner Galerie in einem WhatsApp-Chat an eine Person senden.",
+          "durationMin": 6,
+          "video": {
+            "youtubeId": "FDgRASUCbMw",
+            "start": 0,
+            "end": 99,
+            "durationSec": 99,
+            "sourceTitle": "WhatsApp Fotos oder Videos senden – einfach erklärt | DigiTrainer Schritt für Schritt Anleitung",
+            "sourceUrl": "https://www.youtube.com/watch?v=FDgRASUCbMw",
+            "sourceChannel": "DigiTrainer (YouTube)",
+            "clipLabel": "Ganzes Video · Foto in Schritten senden (0:00–1:39)"
+          },
+          "merksatz": "Im Chat tippst du auf das Plus-Zeichen, dann auf „Fotos“, wählst ein Bild aus und tippst auf den Senden-Pfeil.",
+          "bridge": "Probiere es mit einem Foto aus, das du selbst gemacht hast – und schick es an jemanden, der sich darüber freut.",
+          "exercise": {
+            "type": "ordering",
+            "instruction": "Bringe die Schritte in die richtige Reihenfolge.",
+            "items": [
+              {
+                "id": "s1",
+                "label": "WhatsApp öffnen und die Person im Chat antippen"
+              },
+              {
+                "id": "s2",
+                "label": "Das Plus-Zeichen neben dem Textfeld antippen"
+              },
+              {
+                "id": "s3",
+                "label": "„Fotos“ auswählen"
+              },
+              {
+                "id": "s4",
+                "label": "Das gewünschte Foto antippen"
+              },
+              {
+                "id": "s5",
+                "label": "Auf den Senden-Pfeil tippen"
+              }
+            ],
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5"
+            ],
+            "successText": "Super! So verschickst du Fotos an deine Familie."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Online-Alltag",
+      "description": "Alltagsaufgaben im Netz – zuerst das Online-Banking, sicher und in Ruhe.",
+      "lessons": [
+        {
+          "id": "F1",
+          "title": "Online-Banking: sicher mit der Bank-App",
+          "goal": "Du kennst die wichtigsten Regeln fürs Online-Banking und erkennst einen Betrugsversuch am Telefon.",
+          "durationMin": 7,
+          "video": {
+            "youtubeId": "w0NANFFrQes",
+            "start": 0,
+            "end": 129,
+            "durationSec": 129,
+            "sourceTitle": "Einrichtung des Online Banking mit pushTAN",
+            "sourceUrl": "https://www.youtube.com/watch?v=w0NANFFrQes",
+            "sourceChannel": "Kreissparkasse Ahrweiler (YouTube)",
+            "clipLabel": "Ganzes Video · Beispiel einer Sparkassen-App (0:00–2:09) – ähnlich bei allen Banken"
+          },
+          "merksatz": "Deine Bank fragt nie nach PIN oder TAN – auch nicht am Telefon. Eine Freigabe in der Bank-App bestätigst du nur, wenn Betrag und Empfänger stimmen.",
+          "bridge": "Richte die Bank-App nur über die offizielle App deiner Bank ein – nie über einen Link aus einer E-Mail oder SMS. Im Zweifel rufst du deine Bank über die Nummer auf deiner Bankkarte an.",
+          "exercise": {
+            "type": "quiz",
+            "instruction": "Was würdest du tun? Wähle eine Antwort. Du kannst jede Frage beliebig oft wiederholen.",
+            "questions": [
+              {
+                "prompt": "Ein Anrufer sagt, er sei von Ihrer Bank, und bittet um eine TAN, um eine „Abbuchung zu stoppen“. Was tust du?",
+                "options": [
+                  "Die TAN nennen, damit es schnell geht",
+                  "Auflegen und deine Bank über die Nummer auf deiner Bankkarte zurückrufen",
+                  "Die angezeigte Nummer prüfen und dann die TAN nennen"
+                ],
+                "correctIndex": 1,
+                "explanation": "Eine angezeigte Nummer kann gefälscht sein. Nur ein Rückruf über die Nummer auf deiner Karte ist sicher. Eine echte Bank fragt nie nach TAN oder PIN."
+              },
+              {
+                "prompt": "Deine Bank-App zeigt bei einer Freigabe eine Überweisung an einen Empfänger, den du nicht kennst. Was tust du?",
+                "options": [
+                  "Freigeben – die Bank wird das schon prüfen",
+                  "Abbrechen und bei deiner Bank nachfragen",
+                  "Schnell freigeben, damit das Konto wieder ruhig ist"
+                ],
+                "correctIndex": 1,
+                "explanation": "Du bist diejenige, die freigibt. Steht dort etwas, das du nicht beauftragt hast, brichst du ab und fragst bei deiner Bank nach."
+              }
+            ],
+            "successText": "Stark! Du weißt jetzt, wie du dein Konto schützt."
           }
         }
       ]

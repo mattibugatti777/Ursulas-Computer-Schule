@@ -53,22 +53,25 @@ test("Jede Lektion hat ein kuratiertes Video mit gültiger YouTube-ID und Quelle
   }
 });
 
-test("Clip-Fenster liegen innerhalb der Videodauer (geprüfte Werte)", () => {
-  // Dauern per oEmbed/Watch-Seite geprüft am 2026-12-24 (Sekunden)
-  const knownDurations = {
-    "XE_F-k8elZM": 1912, // 31:52
-    "omWDUq3-S48": 361,  // 6:01
-    "D00joaYVTOc": 414,  // 6:54
-    "1sqs-SuNYYI": 473   // 7:53
-  };
+test("Jedes Video nennt seine geprüfte Dauer; Clip-Fenster liegen darin", () => {
+  // Pflichtfeld durationSec (Sekunden, aus Watch-Seite geprüft). Ohne Dauer kein Clip-Check.
   for (const { lesson } of allLessons()) {
-    const { youtubeId, start, end } = lesson.video;
-    const dur = knownDurations[youtubeId];
-    if (dur) {
-      assert.ok(end <= dur, `${lesson.id}: Clip-Ende ${end}s über Videodauer ${dur}s`);
-      assert.ok(start < dur, `${lesson.id}: Clip-Start außerhalb der Dauer`);
-    }
+    const { start, end, durationSec } = lesson.video;
+    assert.ok(Number.isInteger(durationSec) && durationSec > 0, `${lesson.id}: durationSec fehlt`);
+    assert.ok(start >= 0 && start < durationSec, `${lesson.id}: Clip-Start außerhalb der Dauer`);
+    assert.ok(end <= durationSec, `${lesson.id}: Clip-Ende ${end}s über Videodauer ${durationSec}s`);
   }
+});
+
+test("Videos sind innerhalb einer Lektion nicht doppelt verwendet", () => {
+  // Jede Lektion bekommt ihr eigenes Video-Fenster (kein Copy-Paste-Clip).
+  const ids = allLessons().map(({ lesson }) => `${lesson.video.youtubeId}@${lesson.video.start}-${lesson.video.end}`);
+  assert.equal(new Set(ids).size, ids.length, "gleicher Clip in zwei Lektionen");
+});
+
+test("Konzept: Module D, E, F sind vorhanden (Sicherheit, Kommunikation, Online-Alltag)", () => {
+  const ids = content.modules.map((m) => m.id);
+  for (const id of ["D", "E", "F"]) assert.ok(ids.includes(id), `Modul ${id} fehlt`);
 });
 
 test("Jede Lektion hat genau eine Übung bekannteren Typs", () => {
@@ -124,7 +127,7 @@ test("Matching-Übungen: Paare vollständig", () => {
     const { pairs } = lesson.exercise;
     assert.ok(pairs?.length >= 3, `${lesson.id}: zu wenige Paare`);
     for (const p of pairs) {
-      assert.ok(p.left?.length > 2 && p.right?.length > 5, `${lesson.id}: unvollständiges Paar`);
+      assert.ok(p.left?.length >= 2 && p.right?.length > 5, `${lesson.id}: unvollständiges Paar`);
     }
   }
 });

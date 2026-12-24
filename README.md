@@ -50,17 +50,39 @@ npm test         # Validierung der Lerninhalte + Interaktionstests
 | Baustein | Status |
 |---|---|
 | Konzept (`docs/KONZEPT.md`) | ✅ |
-| Lerninhalte: 3 Module, 7 Lektionen, geprüfte Videos | ✅ |
+
 | 5 Übungs-Engines (Quiz, Klick-Sim, Reihenfolge, Zuordnung, Phishing) | ✅ |
-| Content-Validierung (13 Tests) | ✅ grün |
-| E2E-Tests (13 Tests, jede Lektion durchklickbar) | ✅ grün |
+| Lerninhalte A–C: 3 Module, 7 Lektionen, geprüfte Videos | ✅ |
+| Module D–F: 3 Module, 4 Lektionen (geprüfte deutsche Videos) | 🟡 teilweise, siehe unten |
+| Content-Validierung (15 Tests) | ✅ grün |
+| E2E-Tests (18 Tests, jede Lektion durchklickbar) | ✅ grün |
+
+
 | CI (GitHub Actions) | ✅ |
-| Weitere Module (D–F aus Konzept) | 🚧 geplant |
+
 
 ## Testbericht (2026-12-24)
 
 ```
-Content-Tests:  13/13 bestanden
-E2E-Tests:      13/13 bestanden (Playwright, Chromium)
+Content-Tests:  15/15 bestanden
+E2E-Tests:      18/18 bestanden (Playwright, Chromium)
 Videoquellen:   4/4 per oEmbed verifiziert (Dauer + Transkript-Kapitel geprüft)
 ```
+
+## Module D–F: Stand und offene Lektionen
+
+Konzept (`docs/KONZEPT.md`) sieht je Modul mehr Lektionen vor. Eine Lektion geht nur live, wenn es ein **geprüftes deutschsprachiges YouTube-Video** gibt (Embed, kein Download). Dafür gilt die Redaktions-Checkliste aus dem Konzept.
+
+| Modul | Lektion | Status |
+|---|---|---|
+| D Sicher & vertrauensvoll | D1 Starke Passwörter | ✅ live |
+| D | Pop-ups & gefälschte Warnungen | ⏳ kein geprüftes deutsches Video gefunden |
+| D | Updates zulassen | ⏳ kein geprüftes deutsches Video gefunden |
+| E Kommunikation | E1 E-Mails mit Anhang weiterleiten | ✅ live |
+| E | E2 Foto per WhatsApp senden | ✅ live (Video nur 1:39 lang) |
+| E | **Videoanruf mit WhatsApp** | ⏳ kein geprüftes deutsches Video gefunden |
+| F Online-Alltag | F1 Online-Banking: sicher mit der Bank-App | ✅ live (Video nur 2:09 lang, Beispiel einer Sparkasse) |
+| F | Formulare ausfüllen · Preise vergleichen | ⏳ kein geprüftes deutsches Video gefunden |
+
+**Abweichungen vom Konzept:** E2 und F1 liegen unter den vorgesehenen 3–6 Minuten Videolänge; die Lektion selbst (Video + Merksatz + Übung) bleibt in 6–7 Minuten.
+
