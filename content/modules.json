@@ -1,0 +1,287 @@
+{
+  "version": "8.0.0",
+  "school": "Ursulas Computer Schule 8.0+",
+  "checkedAt": "2026-12-24",
+  "modules": [
+    {
+      "id": "A",
+      "title": "Windows 11 Grundlagen",
+      "description": "Der Desktop, das Startmenü und die Taskleiste verstehen — der sichere Einstieg.",
+      "lessons": [
+        {
+          "id": "A1",
+          "title": "Was ist eigentlich der Desktop?",
+          "goal": "Du kennst die wichtigsten Teile deines Bildschirms und kannst Fenster öffnen und schließen.",
+          "durationMin": 8,
+          "video": {
+            "youtubeId": "XE_F-k8elZM",
+            "start": 0,
+            "end": 360,
+            "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
+            "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Kapitel 1 von 6 · Desktop, Symbole & Fenster (0:00–6:00)"
+          },
+          "merksatz": "Der Desktop ist die große Fläche auf deinem Bildschirm. Mit Doppelklick öffnest du etwas, mit einem Klick wählst du es nur aus.",
+          "bridge": "An deinem echten PC: Schau dir die Symbole links auf dem Bildschirm an. Probier einen Doppelklick auf einen Ordner — es kann nichts kaputtgehen.",
+          "exercise": {
+            "type": "matching",
+            "instruction": "Verbinde jedes Wort mit der richtigen Stelle am Bildschirm.",
+            "pairs": [
+              { "left": "Taskleiste", "right": "Die Leiste ganz unten" },
+              { "left": "Desktop", "right": "Die große Fläche mit den Symbolen" },
+              { "left": "Doppelklick", "right": "Zwei schnelle Klicks hintereinander" },
+              { "left": "Fenster", "right": "Ein aufgeklapptes Programm" }
+            ],
+            "successText": "Super! Du kennst jetzt die wichtigsten Begriffe."
+          }
+        },
+        {
+          "id": "A2",
+          "title": "Das Startmenü und die Taskleiste",
+          "goal": "Du kannst das Startmenü öffnen und findest dort deine Programme wieder.",
+          "durationMin": 9,
+          "video": {
+            "youtubeId": "XE_F-k8elZM",
+            "start": 727,
+            "end": 977,
+            "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
+            "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Kapitel 3 von 6 · Taskleiste & Programme (12:07–16:17)"
+          },
+          "merksatz": "Das Startmenü ist die Mitte unten. Dort findest du alle Programme — auch wenn du das Symbol nicht gleich siehst.",
+          "bridge": "An deinem echten PC: Klicke einmal auf das Windows-Symbol in der Mitte der unteren Leiste. Schließe das Menü mit einem Klick auf die leere Fläche.",
+          "exercise": {
+            "type": "clicksim",
+            "instruction": "Klicke unten in der Mitte auf das Windows-Symbol, um das Startmenü zu öffnen.",
+            "target": "start-button",
+            "hint": "Das quadratische Windows-Logo sitzt in der Mitte der Taskleiste ganz unten.",
+            "successText": "Richtig! Das ist das Startmenü. Dort ist alles versammelt.",
+            "wrongText": "Fast! Das war ein anderes Symbol. Versuche es direkt in der Mitte unten."
+          }
+        },
+        {
+          "id": "A3",
+          "title": "Programme finden und öffnen",
+          "goal": "Du weißt, wie du ein bestimmtes Programm im Startmenü suchst und öffnest.",
+          "durationMin": 7,
+          "video": {
+            "youtubeId": "XE_F-k8elZM",
+            "start": 790,
+            "end": 977,
+            "sourceTitle": "Grundlagen für Pc Anfänger - Lerne mit Windows 11 & dem Computer wichtige Funktionen",
+            "sourceUrl": "https://www.youtube.com/watch?v=XE_F-k8elZM",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Kapitel 3b · Suchen im Startmenü (13:10–16:17)"
+          },
+          "merksatz": "Öffne das Startmenü und tippe einfach los — Windows sucht für dich. Ein Klick auf das Ergebnis genügt.",
+          "bridge": "An deinem echten PC: Öffne das Startmenü und tippe „Rechner“. Klicke dann auf das Ergebnis.",
+          "exercise": {
+            "type": "quiz",
+            "instruction": "Du möchtest den Rechner öffnen. Was tust du zuerst?",
+            "questions": [
+              {
+                "prompt": "Wie findest du den Rechner am schnellsten?",
+                "options": [
+                  "Startmenü öffnen und „Rechner“ eintippen",
+                  "Dreimal auf den Bildschirm klicken",
+                  "Den Computer neu starten",
+                  "In der Taskleiste die Uhr anklicken"
+                ],
+                "correctIndex": 0,
+                "explanation": "Genau: Startmenü öffnen, los tippen — die Suche macht den Rest."
+              },
+              {
+                "prompt": "Was passiert, wenn du im Startmenü einen Buchstaben tippst?",
+                "options": [
+                  "Windows schließt sich",
+                  "Es erscheint eine Trefferliste mit passenden Programmen",
+                  "Es wird eine E-Mail geschrieben",
+                  "Nichts, Tippen ist verboten"
+                ],
+                "correctIndex": 1,
+                "explanation": "Richtig — ab dem ersten Buchstaben sucht Windows mit."
+              }
+            ],
+            "successText": "Sehr gut! Du findest jetzt jedes Programm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Das Internet sicher nutzen",
+      "description": "Suchen, Links öffnen und gefährliche E-Mails erkennen.",
+      "lessons": [
+        {
+          "id": "B1",
+          "title": "Suchen im Internet mit Google",
+          "goal": "Du kannst eine Suchfrage eingeben und ein passendes Ergebnis auswählen.",
+          "durationMin": 8,
+          "video": {
+            "youtubeId": "omWDUq3-S48",
+            "start": 0,
+            "end": 361,
+            "sourceTitle": "Google Tutorial - die Anleitung zum besseren Suchen",
+            "sourceUrl": "https://www.youtube.com/watch?v=omWDUq3-S48",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Ganzes Video · 6:01"
+          },
+          "merksatz": "Denk an einen guten Freund, dem du die Frage stellst: je konkreter, desto besser die Antwort.",
+          "bridge": "An deinem echten PC: Öffne deinen Browser und suche nach „Wetter Dortmund morgen“.",
+          "exercise": {
+            "type": "ordering",
+            "instruction": "Bringe die Schritte in die richtige Reihenfolge:",
+            "items": [
+              { "id": "s1", "label": "Browser öffnen" },
+              { "id": "s2", "label": "In die Suchleiste klicken" },
+              { "id": "s3", "label": "Suchbegriff eintippen" },
+              { "id": "s4", "label": "Enter drücken" },
+              { "id": "s5", "label": "Ein Ergebnis auswählen" }
+            ],
+            "correctOrder": ["s1", "s2", "s3", "s4", "s5"],
+            "successText": "Perfekt! So läuft jede Suche — Schritt für Schritt."
+          }
+        },
+        {
+          "id": "B2",
+          "title": "Phishing: gefährliche E-Mails erkennen",
+          "goal": "Du erkennst Warnsignale in betrügerischen E-Mails und klickst nicht darauf.",
+          "durationMin": 9,
+          "video": {
+            "youtubeId": "1sqs-SuNYYI",
+            "start": 0,
+            "end": 473,
+            "sourceTitle": "Gefährliche Betrugsmasche Phishing-Mail: Mach dieses Training, damit Du nicht hereinfällst",
+            "sourceUrl": "https://www.youtube.com/watch?v=1sqs-SuNYYI",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Ganzes Video · 7:53"
+          },
+          "merksatz": "Dringlichkeit ist der wichtigste Trick der Betrüger: „Sofort! Sonst gesperrt!“ — ehrliche Banken so nicht.",
+          "bridge": "An deinem echten PC: Bei der nächsten verdächtigen Mail: nicht klicken, einfach löschen oder jemanden fragen.",
+          "exercise": {
+            "type": "phishing",
+            "instruction": "Welche E-Mail ist gefährlich? Klicke sie an — alle sicheren lassen stehen.",
+            "emails": [
+              {
+                "id": "m1",
+                "from": "post@mein-bank.de",
+                "subject": "Ihre neue Karte ist unterwegs",
+                "body": "Guten Tag, Ihre neue Bankkarte kommt in den nächsten Tagen per Post. Es ist nichts zu tun.",
+                "dangerous": false
+              },
+              {
+                "id": "m2",
+                "from": "service@paypal-sicherheit.info",
+                "subject": "SOFORT bestätigen! Konto wird gesperrt!",
+                "body": "Innerhalb von 24 Stunden müssen Sie Ihre Zugangsdaten eingeben, sonst wird Ihr Konto dauerhaft gesperrt. Jetzt hier anmelden!",
+                "dangerous": true,
+                "reason": "Unbekannte Adresse, künstliche Dringlichkeit und Forderung nach Zugangsdaten — klassische Phishing-Merkmale."
+              },
+              {
+                "id": "m3",
+                "from": "info@stadt-muster.de",
+                "subject": "Öffnungszeiten Rathaus im Januar",
+                "body": "Sehr geehrte Bürgerinnen und Bürger, zum Jahreswechsel gelten geänderte Öffnungszeiten.",
+                "dangerous": false
+              },
+              {
+                "id": "m4",
+                "from": "win-gewinn@lotto-aktion.top",
+                "subject": "SIE HABEN GEWONNEN! 500.000 € abholen",
+                "body": "Klicken Sie sofort auf den Link und zahlen Sie nur die Versandgebühr von 99 €, um Ihren Gewinn zu erhalten.",
+                "dangerous": true,
+                "reason": "Gewinnversprechen mit Vorkasse ist ein klassischer Betrug — echte Lottos verlangen nie Geld für Gewinne."
+              }
+            ],
+            "successText": "Ausgezeichnet! Du durchschaut die Tricks der Betrüger.",
+            "failText": "Vorsicht — schau noch mal genau hin: Gibt es Dringlichkeit? Wird nach Daten oder Geld gefragt?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "E-Mail schreiben",
+      "description": "Nachrichten verfassen, Anhänge hinzufügen und Antworten — in Ruhe erklärt.",
+      "lessons": [
+        {
+          "id": "C1",
+          "title": "Meine erste E-Mail",
+          "goal": "Du kannst eine E-Mail mit Empfänger, Betreff und Text schreiben und absenden.",
+          "durationMin": 10,
+          "video": {
+            "youtubeId": "D00joaYVTOc",
+            "start": 145,
+            "end": 300,
+            "sourceTitle": "Gmail Konto erstellen - Google Mail anlegen und einrichten",
+            "sourceUrl": "https://www.youtube.com/watch?v=D00joaYVTOc",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Ausschnitt · Schreiben einer E-Mail (2:25–5:00)"
+          },
+          "merksatz": "Eine E-Mail ist wie ein Brief: Erst Empfänger (An), dann Betreff, dann der Text — und zum Schluss „Senden“.",
+          "bridge": "An deinem echten PC: Schreibe eine kurze Test-E-Mail an dich selbst. Sieht sie gleich aus wie im Video?",
+          "exercise": {
+            "type": "ordering",
+            "instruction": "Was machst du beim Schreiben einer E-Mail in welcher Reihenfolge?",
+            "items": [
+              { "id": "e1", "label": "Empfänger-Adresse eintragen" },
+              { "id": "e2", "label": "Betreff schreiben" },
+              { "id": "e3", "label": "Nachricht texten" },
+              { "id": "e4", "label": "Auf „Senden“ klicken" }
+            ],
+            "correctOrder": ["e1", "e2", "e3", "e4"],
+            "successText": "Genau so geht's — wie bei einem Brief, nur schneller."
+          }
+        },
+        {
+          "id": "C2",
+          "title": "Fotos als Anhang miticken",
+          "goal": "Du kannst eine Datei oder ein Foto an eine E-Mail anhängen.",
+          "durationMin": 7,
+          "video": {
+            "youtubeId": "D00joaYVTOc",
+            "start": 300,
+            "end": 414,
+            "sourceTitle": "Gmail Konto erstellen - Google Mail anlegen und einrichten",
+            "sourceUrl": "https://www.youtube.com/watch?v=D00joaYVTOc",
+            "sourceChannel": "YouTube (geprüft am 2026-12-24)",
+            "clipLabel": "Ausschnitt · Anhang hinzufügen (5:00–6:54)"
+          },
+          "merksatz": "Das Büroklammer-Symbol heißt: „Ich hänge etwas an“. Erst anklicken, Datei wählen, dann erst senden.",
+          "bridge": "An deinem echten PC: Schicke einem Angehörigen ein Foto — mit dem Büroklammer-Symbol.",
+          "exercise": {
+            "type": "quiz",
+            "instruction": "Du möchtest ein Foto mitschicken. Wie geht's?",
+            "questions": [
+              {
+                "prompt": "Welches Symbol bedeutet „Anhang“?",
+                "options": [
+                  "Die Büroklammer",
+                  "Das Papierflieger-Symbol",
+                  "Der Papierkorb",
+                  "Das Hörer-Symbol"
+                ],
+                "correctIndex": 0,
+                "explanation": "Richtig — die Büroklammer ist das Universalzeichen für Anhänge."
+              },
+              {
+                "prompt": "Wann wählst du die Datei aus?",
+                "options": [
+                  "Nach dem Klick auf die Büroklammer",
+                  "Vor dem Schreiben der E-Mail immer",
+                  "Gar nicht — Fotos kommen von selbst",
+                  "Erst nach dem Senden"
+                ],
+                "correctIndex": 0,
+                "explanation": "Genau: Büroklammer klicken, dann die Datei im Fenster auswählen."
+              }
+            ],
+            "successText": "Sehr gut! Deine Fotos kommen jetzt sicher an."
+          }
+        }
+      ]
+    }
+  ]
+}
