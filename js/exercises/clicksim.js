@@ -16,12 +16,22 @@ export function mountClickSim(root, exercise, onDone) {
   sandbox.setAttribute("aria-label", "Übungs-PC mit Taskleiste und Startknopf");
   sandbox.innerHTML = `
     <div class="desk-icons">
+      <div class="desk-icon"><div class="di-glyph">🖥️</div>Dieser PC</div>
       <div class="desk-icon"><div class="di-glyph">📁</div>Dateien</div>
+      <div class="desk-icon"><div class="di-glyph">🌐</div>Browser</div>
+      <div class="desk-icon"><div class="di-glyph">🖼️</div>Bilder</div>
       <div class="desk-icon"><div class="di-glyph">🗑</div>Papierkorb</div>
     </div>
     <div class="win">
-      <div class="win-tt"><span>📝 Notiz</span><span>✕</span></div>
-      <div class="win-tb">Heute übe ich das Startmenü.<br>Das Symbol ist <b>unten in der Mitte</b>.</div>
+      <div class="win-tt">
+        <span>📝 Notiz</span>
+        <span class="win-btns" aria-hidden="true">─&nbsp;&nbsp;□&nbsp;&nbsp;✕</span>
+      </div>
+      <div class="win-tb">
+        <b>Heute übe ich das Startmenü.</b><br>
+        Das Windows-Symbol ist <b>unten in der Mitte</b> der Taskleiste.<br>
+        <span class="win-note-sub">Tipp: Alles andere ist nur zum Anschauen.</span>
+      </div>
     </div>
     <div class="start-menu" aria-hidden="true">
       <div class="sm-search">🔍 Hier suchen …</div>
@@ -30,11 +40,16 @@ export function mountClickSim(root, exercise, onDone) {
         <div class="sm-app"><div class="sm-glyph">🌐</div>Browser</div>
         <div class="sm-app"><div class="sm-glyph">🧮</div>Rechner</div>
         <div class="sm-app"><div class="sm-glyph">🖼</div>Bilder</div>
+        <div class="sm-app"><div class="sm-glyph">📅</div>Kalender</div>
+        <div class="sm-app"><div class="sm-glyph">📷</div>Kamera</div>
+        <div class="sm-app"><div class="sm-glyph">⚙️</div>Optionen</div>
+        <div class="sm-app"><div class="sm-glyph">🧱</div>Windows-Store</div>
       </div>
+      <div class="sm-footer"><span class="sm-user">👤 Ursula</span><span class="sm-power">⏻</span></div>
     </div>
     <div class="taskbar">
       <div class="tb-icon" aria-hidden="true">🔍</div>
-      <div class="tb-icon" aria-hidden="true">📁</div>
+      <div class="tb-icon" aria-hidden="true">🗔</div>
       <button type="button" class="start-button" aria-label="Startmenü öffnen">
         <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
           <rect x="0" y="0" width="7" height="7" fill="#fff"/>
@@ -45,6 +60,9 @@ export function mountClickSim(root, exercise, onDone) {
       </button>
       <div class="tb-icon" aria-hidden="true">🌐</div>
       <div class="tb-icon" aria-hidden="true">✉</div>
+      <div class="tb-tray" aria-hidden="true">
+        <span class="tb-wifi">📶</span><span class="tb-vol">🔊</span><span class="tb-clock">14:32</span>
+      </div>
     </div>
     <div class="start-glow" aria-hidden="true"></div>
   `;

@@ -324,3 +324,54 @@ Senioren-tauglich)
 ---
 
 *Anhang: Beigefügt ist ein interaktiver Screen-Mockup (`app-mockup.html`) mit den drei zentralen Bildschirmen (Start, Lektion, Übung) im vorgesehenen Design.*
+
+
+---
+
+## 15. Interaktives Konzept 2.0: „Dein Übungs-PC" (Windows-11-Lernumgebung)
+
+**Leitidee:** Nach dem Video löst Ursula die Aufgabe nicht in einer abstrakten
+Übungsbox, sondern in einer **nachgebauten Windows-11-Umgebung** — so nah wie
+möglich am echten PC. Der Lerneffekt entsteht durch **Transfer**: Was hier
+funktioniert, funktioniert dort.
+
+### 15.1 Fenster-Metapher für jede Übung
+Jede Übung läuft in einem echten Windows-11-Fenster mit Titelleiste
+(App-Icon + Name + `─ □ ✕`):
+
+| Übungstyp | Fenster-App | Warum |
+|---|---|---|
+| Zuordnung (A1, E1) | ⚙️ Einstellungen | Begriffe einordnen = Optionen setzen |
+| Klick-Simulation (A2) | 🖥️ Übungs-PC (volle Desktop-Ansicht) | Startmenü live ausprobieren |
+| Reihenfolge (B1, C1, E2) | 📁 Schritte sortieren | Wie Dateien sortieren |
+| Quiz (A3, C2, D1, F1) | 🧮 Wissenscheck | Dialog-Charakter |
+| Phishing (B2) | ✉️ Postfach | Echtähnliche Mail-Liste |
+
+Über dem Fenster steht immer die **Aufgabenkarte** („🎯 Deine Aufgabe") mit dem
+Szenario — plus der Hinweis „du kannst nichts kaputt machen".
+
+### 15.2 Der Übungs-PC (Klick-Simulation)
+Vollständige Windows-11-Desktop-Nachbildung:
+- Bloom-Wallpaper, 5 Desktop-Symbole (Dieser PC, Dateien, Browser, Bilder, Papierkorb)
+- Fenster mit Titelleiste und Notiz-Aufgabe
+- Taskleiste mit Suche, Taskansicht, **Start-Logo in der Mitte**, Browser/Mail, Tray (WLAN, Lautstärke, Uhr)
+- Startmenü mit Suche, 8 angehefteten Apps, Nutzerzeile „Ursula" und Power-Knopf
+- Interaktionsregel: Nur der richtige Klick (Startknopf) führt zum Erfolg —
+  alles andere gibt freundliches Feedback („Fast! Schau noch mal genau hin.")
+
+### 15.3 Motivation & Easter-Eggs
+- **Konfetti + Zufallslob** bei jedem Lektionsabschluss
+- **⭐ Sterne** in der Kopfzeile (1 pro geschaffter Lektion)
+- **Meilenstein-Toast** bei 3, 6, 9 und 11 Lektionen (+ Banner auf dem Erfolgsbildschirm)
+- **🔥 Streak**: „X Tage in Folge gelernt" auf der Startseite
+- **Geheimtipp-Ei**: Logo 5× antippen → Konfetti + Tipp
+- **Konami-Code** (↑↑↓↓←→←→BA) → Konfetti-Regen
+
+### 15.4 Fortschritt & Kontrolle
+- Automatische Speicherung im Browser (localStorage, DSGVO-freundlich, kein Konto)
+- Sichtbarer Hinweis auf der Startseite; bei gesperrtem Speicher Warnung
+- **Backup als Datei** (sichern/wiederherstellen) unter ❓ Hilfe
+- **Lektion zurücksetzen — erst nach zweifacher Bestätigung:**
+  1. Klick auf „↻ Zurücksetzen" → Rückfrage („✓ Ja, zurücksetzen" / „Nein", Auto-Verfall nach 8 s)
+  2. Erst der zweite Klick setzt tatsächlich zurück
+  Ort: Übersicht (pro geschaffte Zeile) und Erfolgsbildschirm

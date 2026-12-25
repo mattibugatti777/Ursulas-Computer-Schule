@@ -452,18 +452,54 @@ h3 { font-size: 1.06rem; font-weight: 700; color: #16384f; line-height: 1.35; }
 .merksatz p { font-size: 1.06rem; font-weight: 700; margin-top: 4px; }
 
 /* ============================================================
-   Übungen
+   Übungen als Windows-11-Fenster („Dein Übungs-PC")
    ============================================================ */
 .exercise {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--radius-md); padding: 22px; margin-bottom: 18px;
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 0; margin-bottom: 18px;
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
 }
+.wx-titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 14px;
+  background: linear-gradient(180deg, #eef8ff, #dcefff);
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+}
+.wx-app { font-size: .9rem; font-weight: 800; color: var(--accent-deep); }
+.wx-controls {
+  font-size: .8rem; font-weight: 700; color: #5b7891;
+  letter-spacing: 2px; padding: 2px 6px; border-radius: 4px;
+}
+.wx-controls:hover { background: rgba(0, 103, 212, 0.12); color: var(--accent-press); }
+.wx-body { padding: 20px 22px 22px; }
+.wx-task {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  margin: 0; padding: 12px 16px;
+  background: #eef8ff; border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+}
+.wx-task-label {
+  font-weight: 800; color: var(--accent-press);
+  background: var(--accent-soft); border: 1px solid #b6ddf7;
+  border-radius: 999px; padding: 3px 12px; font-size: .78rem;
+}
+.wx-task-text { color: #33546e; font-weight: 600; }
 .exercise .ex-instruction {
-  font-size: 1.12rem; font-weight: 800; margin-bottom: 16px; line-height: 1.4;
+  font-size: 1.12rem; font-weight: 800; line-height: 1.45;
   color: var(--accent-deep);
+  background: #f7fcff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 16px;
+}
+.exercise .ex-instruction::before {
+  content: "🎯 Aufgabe: ";
+  color: var(--accent-press); font-size: .8rem; letter-spacing: .5px;
 }
 
 .feedback {
@@ -787,4 +823,151 @@ h3 { font-size: 1.06rem; font-weight: 700; color: #16384f; line-height: 1.35; }
   .toc-row { flex-wrap: wrap; }
   .toc-meta { display: none; }
   .help-fab { right: 14px; bottom: 14px; padding: 14px 20px; font-size: 0.95rem; }
+}
+
+/* ============================================================
+   Motivation, Reset & Easter-Eggs
+   ============================================================ */
+
+/* Sternchen in der Kopfzeile */
+.top-progress .tp-stars {
+  font-size: .78rem; font-weight: 800; color: var(--accent-press);
+  background: var(--accent-soft); border: 1px solid #b6ddf7;
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+
+/* Startseite: Streak & Speicher-Hinweis */
+.streak-chip {
+  display: inline-block; margin-top: 10px;
+  font-size: .88rem; font-weight: 800; color: #9d5d00;
+  background: var(--warn-soft); border: 1px solid #f2d98b;
+  border-radius: 999px; padding: 6px 16px;
+}
+.persist-note {
+  margin-top: 10px; font-size: .8rem; font-weight: 600; color: var(--muted);
+}
+
+/* Reset-Steuerung (2-Schritt) */
+.toc-reset { flex: none; display: inline-flex; gap: 6px; align-items: center; }
+.btn-reset {
+  font-family: var(--font); font-size: .74rem; font-weight: 800;
+  color: var(--muted); background: #fff;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 6px 12px; min-height: 34px; cursor: pointer;
+}
+.btn-reset:hover { background: #f4fbff; border-color: #7ec4f5; color: var(--accent-press); }
+.btn-reset-confirm {
+  font-family: var(--font); font-size: .74rem; font-weight: 800;
+  color: #fff; background: var(--danger);
+  border: 1px solid #9c2317; border-radius: 999px;
+  padding: 6px 14px; min-height: 34px; cursor: pointer;
+  animation: pulse-danger 1s ease-in-out infinite;
+}
+.btn-reset-confirm:hover { background: #a92317; }
+.btn-reset-cancel {
+  font-family: var(--font); font-size: .74rem; font-weight: 800;
+  color: var(--ink); background: #fff;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 6px 12px; min-height: 34px; cursor: pointer;
+}
+@keyframes pulse-danger {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 43, 28, 0.4); }
+  50% { box-shadow: 0 0 0 5px rgba(196, 43, 28, 0); }
+}
+.ss-reset { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ss-reset .btn-reset { font-size: .85rem; padding: 10px 18px; min-height: 44px; }
+.ss-reset .btn-reset-confirm { font-size: .85rem; padding: 10px 18px; min-height: 44px; }
+.ss-reset .btn-reset-cancel { font-size: .85rem; padding: 10px 18px; min-height: 44px; }
+
+/* Erfolgsbildschirm: Lob & Meilenstein */
+.ss-praise { font-weight: 800; color: var(--accent-press); font-size: 1.05rem; }
+.milestone-banner {
+  background: linear-gradient(90deg, #d9efff, #ffffff);
+  border: 2px solid var(--accent); border-radius: var(--radius-md);
+  padding: 14px 20px; margin-bottom: 18px;
+  font-weight: 800; color: var(--accent-deep); font-size: 1.05rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Backup-Zeile in der Hilfe */
+.backup-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+
+/* Konfetti */
+.confetti-layer {
+  position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; top: -24px; border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+}
+
+/* Win11-Toast-Benachrichtigungen */
+.toast-box {
+  position: fixed; left: 16px; bottom: 96px; z-index: 70;
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex; align-items: flex-start; gap: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line-strong); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md); padding: 14px 14px 14px 16px;
+  box-shadow: var(--shadow-flyout);
+  animation: toast-in 0.25s ease;
+}
+@keyframes toast-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-icon { font-size: 1.4rem; line-height: 1.2; flex: none; }
+.toast-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.toast-title { font-size: .88rem; color: var(--accent-deep); }
+.toast-text { font-size: .84rem; color: var(--ink); line-height: 1.45; }
+.toast-close {
+  margin-left: auto; flex: none; width: 30px; height: 30px;
+  border: none; background: transparent; border-radius: 4px;
+  font-size: .85rem; cursor: pointer; color: var(--muted);
+}
+.toast-close:hover { background: rgba(0, 0, 0, 0.06); }
+
+/* ============================================================
+   Übungs-PC: Desktop-Umgebung (Wallpaper, Tray, Startmenü-Fuß)
+   ============================================================ */
+.sandbox::before {              /* Windows-11-Bloom-Wallpaper */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(420px 300px at 78% 30%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(340px 260px at 60% 75%, rgba(120, 205, 255, 0.5), transparent 65%),
+    radial-gradient(300px 240px at 30% 60%, rgba(0, 103, 192, 0.35), transparent 70%);
+}
+.sandbox .desk-icons,
+.sandbox .win,
+.sandbox .start-menu,
+.sandbox .taskbar,
+.sandbox .start-glow { z-index: 1; }
+.sandbox .win .win-btns { font-size: .7rem; color: #5b7891; letter-spacing: 1px; }
+.sandbox .win .win-note-sub { color: var(--muted); font-size: .72rem; }
+.sandbox .start-menu .sm-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0, 103, 192, 0.2);
+  font-size: .72rem; font-weight: 700; color: var(--accent-deep);
+}
+.sandbox .start-menu .sm-power { font-size: .9rem; }
+.sandbox .taskbar .tb-tray {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 8px; align-items: center;
+  font-size: .72rem; color: #333; background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 103, 192, 0.2);
+  border-radius: 6px; padding: 4px 10px;
+}
+@media (max-width: 640px) {
+  .sandbox .taskbar .tb-tray { display: none; }
+  .toast-box { bottom: 88px; }
+  .wx-body { padding: 16px 14px 18px; }
 }

@@ -2,6 +2,7 @@
 // Layout: Windows-11-Shell — Kopfzeile + linke Navigation + Inhalt
 import { progress } from "./progress.js";
 import { speech } from "./speech.js";
+import { confettiBurst, showToast, praise, milestoneMessage, initEggs } from "./eggs.js";
 import { mountVideo, mountSourceLine } from "./video.js";
 import { mountQuiz } from "./exercises/quiz.js";
 import { mountClickSim } from "./exercises/clicksim.js";
@@ -23,6 +24,15 @@ const EXERCISE_LABELS = {
   ordering: "Reihenfolge-Übung",
   matching: "Zuordnungs-Übung",
   phishing: "Phishing-Check",
+};
+
+// Windows-11-Fenster-App für die Übung (Icon + Fenstername)
+const EXERCISE_APPS = {
+  quiz: { icon: "🧮", name: "Wissenscheck" },
+  clicksim: { icon: "🖥️", name: "Übungs-PC" },
+  ordering: { icon: "📁", name: "Schritte sortieren" },
+  matching: { icon: "⚙️", name: "Einstellungen" },
+  phishing: { icon: "✉️", name: "Postfach" },
 };
 
 let content = null;
@@ -143,6 +153,11 @@ function renderTopProgress() {
   fill.style.width = `${total ? (done / total) * 100 : 0}%`;
   track.appendChild(fill);
   topProgressEl.append(track, el("span", "tp-text", `${done}/${total} Lektionen`));
+  if (done > 0) {
+    const stars = el("span", "tp-stars", `⭐ ${done}`);
+    stars.setAttribute("aria-label", `${done} Sternchen für ${done} geschaffte Lektionen`);
+    topProgressEl.append(stars);
+  }
 }
 
 // ---------- Mobiles Menü ----------
@@ -196,6 +211,52 @@ function openHelp() {
   ].forEach((t) => ul.appendChild(el("li", null, t)));
   card.appendChild(ul);
 
+  // Fortschritt sichern & wiederherstellen
+  card.appendChild(el("h3", null, "💾 Deinen Fortschritt sichern"));
+  const backupNote = el(
+    "p",
+    "progress-label",
+    "Dein Fortschritt liegt automatisch in diesem Browser. Für extra Sicherheit kannst du ihn als Datei speichern und später wiederherstellen."
+  );
+  backupNote.style.marginBottom = "12px";
+  card.appendChild(backupNote);
+
+  const backupRow = el("div", "backup-row");
+  const dl = el("button", "btn btn-ghost", "💾 Als Datei sichern");
+  dl.type = "button";
+  dl.addEventListener("click", () => {
+    const blob = new Blob([progress.exportBackup()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ursulas-fortschritt-${todayStamp()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("💾 Gesichert", "Die Fortschritts-Datei wurde heruntergeladen.");
+  });
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = ".json,application/json";
+  fileInput.hidden = true;
+  const up = el("button", "btn btn-ghost", "📂 Datei wiederherstellen");
+  up.type = "button";
+  up.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    try {
+      const count = progress.importBackup(await file.text());
+      showToast("📂 Wiederhergestellt", `${count} Lektionen sind wieder als geschafft markiert.`);
+      panel.remove();
+      navigate(location.hash || "#/home");
+    } catch (err) {
+      showToast("⚠️ Datei unlesbar", err.message || "Das hat nicht geklappt — probiere eine andere Datei.");
+    }
+    fileInput.value = "";
+  });
+  backupRow.append(dl, up, fileInput);
+  card.appendChild(backupRow);
+
   const close = el("button", "btn btn-primary btn-block", "Verstanden, weiter");
   close.type = "button";
   close.addEventListener("click", () => panel.remove());
@@ -229,6 +290,21 @@ function renderHome() {
   week.appendChild(track);
   week.appendChild(
     el("div", "progress-label", `${done} von ${total} Lektionen geschafft — weiter so!`)
+  );
+
+  // Motivation: Streak + Speicher-Hinweis
+  const streak = progress.streak();
+  if (streak >= 2) {
+    week.appendChild(el("div", "streak-chip", `🔥 ${streak} Tage in Folge gelernt!`));
+  }
+  week.appendChild(
+    el(
+      "div",
+      "persist-note",
+      progress.storageAvailable()
+        ? "💾 Dein Fortschritt wird automatisch in diesem Browser gespeichert — nichts geht verloren."
+        : "⚠️ Der Speicher ist blockiert (privater Modus?). Sichere deinen Fortschritt über ❓ Hilfe als Datei."
+    )
   );
   app.appendChild(week);
 
@@ -343,9 +419,18 @@ function renderUebersicht() {
       );
       row.appendChild(status);
 
+      // Reset mit Doppel-Bestätigung (nur bei geschafften Lektionen)
+      if (progress.isDone(lesson.id)) {
+        row.appendChild(makeRowReset(lesson, row));
+      }
+
       const go = () => (location.hash = `#/lesson/${lesson.id}`);
-      row.addEventListener("click", go);
+      row.addEventListener("click", (ev) => {
+        if (ev.target.closest(".toc-reset")) return;
+        go();
+      });
       row.addEventListener("keydown", (ev) => {
+        if (ev.target.closest(".toc-reset")) return;
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
           go();
@@ -360,6 +445,51 @@ function renderUebersicht() {
 
   app.appendChild(toc);
   app.appendChild(helpFab());
+}
+
+// Reset-Steuerung in der Übersicht: 1. Klick → Frage, 2. Klick → zurücksetzen
+function makeRowReset(lesson, row) {
+  const wrap = el("span", "toc-reset");
+  let armed = false;
+  let timer = null;
+
+  const revert = () => {
+    armed = false;
+    wrap.innerHTML = "";
+    wrap.appendChild(btn);
+    if (timer) clearTimeout(timer);
+  };
+
+  const btn = el("button", "btn-reset", "↻ Zurücksetzen");
+  btn.type = "button";
+  btn.setAttribute("aria-label", `Lektion ${lesson.id} zurücksetzen`);
+  btn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (armed) return;
+    armed = true;
+    wrap.innerHTML = "";
+    const yes = el("button", "btn-reset-confirm", "✓ Ja, zurücksetzen");
+    yes.type = "button";
+    yes.setAttribute("aria-label", `Lektion ${lesson.id} wirklich zurücksetzen — bestätigen`);
+    const no = el("button", "btn-reset-cancel", "Nein");
+    no.type = "button";
+    no.setAttribute("aria-label", "Zurücksetzen abbrechen");
+    yes.addEventListener("click", (e2) => {
+      e2.stopPropagation();
+      if (timer) clearTimeout(timer);
+      progress.resetLesson(lesson.id);
+      showToast("↻ Zurückgesetzt", `Lektion ${lesson.id} ist frisch — du kannst neu starten!`);
+      navigate("#/uebersicht");
+    });
+    no.addEventListener("click", (e2) => {
+      e2.stopPropagation();
+      revert();
+    });
+    wrap.append(yes, no);
+    timer = setTimeout(revert, 8000); // nach 8 s wieder entschärfen
+  });
+  wrap.appendChild(btn);
+  return wrap;
 }
 
 // ---------- Ansicht: Modul ----------
@@ -479,13 +609,30 @@ function renderLesson(lessonId) {
   ms.appendChild(readBtn);
   app.appendChild(ms);
 
-  // --- Schritt 3: Übung ---
+  // --- Schritt 3: Übung als Windows-11-Fenster („Dein Übungs-PC") ---
   const exSection = el("section", "exercise");
   exSection.setAttribute("aria-label", "Übung");
+
+  const appInfo = EXERCISE_APPS[lesson.exercise.type] || { icon: "📘", name: "Übung" };
+  const wxBar = el("div", "wx-titlebar");
+  wxBar.append(el("span", "wx-app", `${appInfo.icon} ${appInfo.name}`), el("span", "wx-controls", "─  □  ✕"));
+  wxBar.setAttribute("aria-hidden", "true");
+  const wxBody = el("div", "wx-body");
+  const wxTask = el("div", "wx-task");
+  wxTask.append(
+    el("span", "wx-task-label", "🎯 Deine Aufgabe"),
+    el("span", "wx-task-text", "Am Übungs-PC lösen — du kannst nichts kaputt machen.")
+  );
+  exSection.append(wxBar, wxTask, wxBody);
   app.appendChild(exSection);
 
   const mount = EXERCISE_MOUNTS[lesson.exercise.type];
-  mount(exSection, lesson.exercise, () => completeLesson(lesson));
+  mount(wxBody, lesson.exercise, () => completeLesson(lesson));
+
+  // Fenster-Steuerung ist Absicht: hier wird nichts geschlossen
+  wxBar.addEventListener("click", () => {
+    showToast("😊 Fenster bleibt offen", "Die Übung lässt sich nicht schließen — du übst weiter!");
+  });
 
   // Transfer-Brücke
   const bridge = el("section", "card");
@@ -519,21 +666,31 @@ function seekVideo(videoBox, video, seconds) {
 }
 
 function completeLesson(lesson) {
-  progress.markDone(lesson.id);
-  renderSuccess(lesson);
+  const count = progress.markDone(lesson.id);
+  // Motivation: Konfetti + Meilenstein-Toast
+  confettiBurst(40);
+  const milestone = milestoneMessage(count);
+  if (milestone) {
+    setTimeout(() => showToast("🎉 Meilenstein erreicht", milestone, 6000), 600);
+  }
+  renderSuccess(lesson, milestone);
 }
 
-function renderSuccess(lesson) {
+function renderSuccess(lesson, milestone = null) {
   app.innerHTML = "";
   renderTopProgress();
   renderSidebar("lesson", lesson.id);
 
   const screen = el("div", "success-screen");
+  if (milestone) {
+    screen.appendChild(el("div", "milestone-banner", `🏆 ${milestone}`));
+  }
   screen.appendChild(el("div", "ss-star", "🎉"));
   screen.appendChild(el("h2", null, `Geschafft: ${lesson.title}`));
   screen.appendChild(
     el("p", null, "Du hast diese Lektion abgeschlossen. Das nächste Mal wiederholen wir kurz — dann sitzt es.")
   );
+  screen.appendChild(el("p", "ss-praise", praise()));
 
   const cert = el("div", "certificate");
   cert.appendChild(el("div", "cert-school", "URSULAS COMPUTER SCHULE 8.0+"));
@@ -555,9 +712,45 @@ function renderSuccess(lesson) {
   homeBtn.addEventListener("click", () => (location.hash = "#/home"));
   screen.appendChild(homeBtn);
 
+  // Lektion zurücksetzen — erst nach zweiter Bestätigung
+  screen.appendChild(makeSuccessReset(lesson));
+
   app.appendChild(screen);
   app.appendChild(helpFab());
   speech.speak(`Geschafft! ${lesson.title}. Du hast diese Lektion abgeschlossen.`);
+}
+
+// Zwei-Schritt-Rücksetzer für den Erfolgsbildschirm
+function makeSuccessReset(lesson) {
+  const wrap = el("div", "ss-reset");
+  const start = el("button", "btn-reset", "↻ Diese Lektion zurücksetzen");
+  start.type = "button";
+  start.setAttribute("aria-label", `Lektion ${lesson.id} zurücksetzen`);
+
+  const showStart = () => {
+    wrap.innerHTML = "";
+    wrap.appendChild(start);
+  };
+
+  start.addEventListener("click", () => {
+    wrap.innerHTML = "";
+    const yes = el("button", "btn-reset-confirm", "✓ Ja, wirklich zurücksetzen");
+    yes.type = "button";
+    yes.setAttribute("aria-label", `Lektion ${lesson.id} wirklich zurücksetzen — bestätigen`);
+    const no = el("button", "btn-reset-cancel", "Nein, behalten");
+    no.type = "button";
+    yes.addEventListener("click", () => {
+      progress.resetLesson(lesson.id);
+      showToast("↻ Bereit neu", `Lektion ${lesson.id} wurde zurückgesetzt — los geht's!`);
+      navigate(`#/lesson/${lesson.id}`);
+    });
+    no.addEventListener("click", showStart);
+    wrap.append(yes, no);
+    yes.focus();
+  });
+
+  showStart();
+  return wrap;
 }
 
 // ---------- Helfer ----------
@@ -570,4 +763,11 @@ function findLesson(id) {
 }
 
 // ---------- Start ----------
+function todayStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+progress.touchVisit();
 navigate(location.hash || "#/home");
+initEggs();
